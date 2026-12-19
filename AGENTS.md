@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- `expo/` is the native phone client; the TanStack Start app provides its Cloud-backed API. Declare phone data operations through the typed API routes so deployed phone versions keep a stable contract.
