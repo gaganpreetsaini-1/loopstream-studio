@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "LoopCast",
     "slug": "p91fb4d2217ef418a876a62185aafb811",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -29,7 +29,15 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "LoopCast uses your video library to upload recordings for looping live streams.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.p91fb4d2217ef418a876a62185aafb811"
