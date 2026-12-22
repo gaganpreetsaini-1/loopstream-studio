@@ -8,6 +8,13 @@
       "when": 1797651151275,
       "tag": "0000_loopcast_library_and_destinations",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797903410367,
+      "tag": "0001_loopcast_grants_and_stream_setup",
+      "breakpoints": true
     }
   ]
 }

@@ -45,6 +45,43 @@ export type Database = {
         }
         Relationships: []
       }
+      loopcast_stream_setups: {
+        Row: {
+          destination_id: string | null
+          updated_at: string
+          user_id: string
+          video_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          destination_id?: string | null
+          updated_at?: string
+          user_id: string
+          video_id?: string | null
+        }
+        Update: {
+          destination_id?: string | null
+          updated_at?: string
+          user_id?: string
+          video_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loopcast_stream_setups_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "loopcast_destinations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loopcast_stream_setups_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "loopcast_videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       loopcast_videos: {
         Row: {
           created_at: string

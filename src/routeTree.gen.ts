@@ -10,11 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicDestinationsRouteImport } from './routes/api/public/destinations'
+import { Route as ApiPublicStreamSetupRouteImport } from './routes/api/public/stream-setup'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicVideosRouteImport } from './routes/api/public/videos'
+import { Route as ApiPublicDestinationsIdRouteImport } from './routes/api/public/destinations.$id'
+import { Route as ApiPublicVideosIdRouteImport } from './routes/api/public/videos.$id'
+import { Route as ApiPublicVideosUploadRouteImport } from './routes/api/public/videos.upload'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDestinationsRoute = ApiPublicDestinationsRouteImport.update({
+  id: '/api/public/destinations',
+  path: '/api/public/destinations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStreamSetupRoute = ApiPublicStreamSetupRouteImport.update({
+  id: '/api/public/stream-setup',
+  path: '/api/public/stream-setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
@@ -22,31 +44,104 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVideosRoute = ApiPublicVideosRouteImport.update({
+  id: '/api/public/videos',
+  path: '/api/public/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDestinationsIdRoute = ApiPublicDestinationsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicDestinationsRoute,
+} as any)
+const ApiPublicVideosIdRoute = ApiPublicVideosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicVideosRoute,
+} as any)
+const ApiPublicVideosUploadRoute = ApiPublicVideosUploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => ApiPublicVideosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/destinations': typeof ApiPublicDestinationsRouteWithChildren
+  '/api/public/stream-setup': typeof ApiPublicStreamSetupRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/videos': typeof ApiPublicVideosRouteWithChildren
+  '/api/public/destinations/$id': typeof ApiPublicDestinationsIdRoute
+  '/api/public/videos/$id': typeof ApiPublicVideosIdRoute
+  '/api/public/videos/upload': typeof ApiPublicVideosUploadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/destinations': typeof ApiPublicDestinationsRouteWithChildren
+  '/api/public/stream-setup': typeof ApiPublicStreamSetupRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/videos': typeof ApiPublicVideosRouteWithChildren
+  '/api/public/destinations/$id': typeof ApiPublicDestinationsIdRoute
+  '/api/public/videos/$id': typeof ApiPublicVideosIdRoute
+  '/api/public/videos/upload': typeof ApiPublicVideosUploadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/destinations': typeof ApiPublicDestinationsRouteWithChildren
+  '/api/public/stream-setup': typeof ApiPublicStreamSetupRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/videos': typeof ApiPublicVideosRouteWithChildren
+  '/api/public/destinations/$id': typeof ApiPublicDestinationsIdRoute
+  '/api/public/videos/$id': typeof ApiPublicVideosIdRoute
+  '/api/public/videos/upload': typeof ApiPublicVideosUploadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/version'
+  fullPaths:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/destinations'
+    | '/api/public/stream-setup'
+    | '/api/public/version'
+    | '/api/public/videos'
+    | '/api/public/destinations/$id'
+    | '/api/public/videos/$id'
+    | '/api/public/videos/upload'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/version'
-  id: '__root__' | '/' | '/api/public/version'
+  to:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/destinations'
+    | '/api/public/stream-setup'
+    | '/api/public/version'
+    | '/api/public/videos'
+    | '/api/public/destinations/$id'
+    | '/api/public/videos/$id'
+    | '/api/public/videos/upload'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/account'
+    | '/api/public/destinations'
+    | '/api/public/stream-setup'
+    | '/api/public/version'
+    | '/api/public/videos'
+    | '/api/public/destinations/$id'
+    | '/api/public/videos/$id'
+    | '/api/public/videos/upload'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicDestinationsRoute: typeof ApiPublicDestinationsRouteWithChildren
+  ApiPublicStreamSetupRoute: typeof ApiPublicStreamSetupRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicVideosRoute: typeof ApiPublicVideosRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +153,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/destinations': {
+      id: '/api/public/destinations'
+      path: '/api/public/destinations'
+      fullPath: '/api/public/destinations'
+      preLoaderRoute: typeof ApiPublicDestinationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stream-setup': {
+      id: '/api/public/stream-setup'
+      path: '/api/public/stream-setup'
+      fullPath: '/api/public/stream-setup'
+      preLoaderRoute: typeof ApiPublicStreamSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -65,12 +181,71 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/videos': {
+      id: '/api/public/videos'
+      path: '/api/public/videos'
+      fullPath: '/api/public/videos'
+      preLoaderRoute: typeof ApiPublicVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/destinations/$id': {
+      id: '/api/public/destinations/$id'
+      path: '/$id'
+      fullPath: '/api/public/destinations/$id'
+      preLoaderRoute: typeof ApiPublicDestinationsIdRouteImport
+      parentRoute: typeof ApiPublicDestinationsRoute
+    }
+    '/api/public/videos/$id': {
+      id: '/api/public/videos/$id'
+      path: '/$id'
+      fullPath: '/api/public/videos/$id'
+      preLoaderRoute: typeof ApiPublicVideosIdRouteImport
+      parentRoute: typeof ApiPublicVideosRoute
+    }
+    '/api/public/videos/upload': {
+      id: '/api/public/videos/upload'
+      path: '/upload'
+      fullPath: '/api/public/videos/upload'
+      preLoaderRoute: typeof ApiPublicVideosUploadRouteImport
+      parentRoute: typeof ApiPublicVideosRoute
+    }
   }
 }
 
+interface ApiPublicDestinationsRouteChildren {
+  ApiPublicDestinationsIdRoute: typeof ApiPublicDestinationsIdRoute
+}
+
+const ApiPublicDestinationsRouteChildren: ApiPublicDestinationsRouteChildren = {
+  ApiPublicDestinationsIdRoute: ApiPublicDestinationsIdRoute,
+}
+
+const ApiPublicDestinationsRouteWithChildren =
+  ApiPublicDestinationsRoute._addFileChildren(
+    ApiPublicDestinationsRouteChildren,
+  )
+
+interface ApiPublicVideosRouteChildren {
+  ApiPublicVideosIdRoute: typeof ApiPublicVideosIdRoute
+  ApiPublicVideosUploadRoute: typeof ApiPublicVideosUploadRoute
+}
+
+const ApiPublicVideosRouteChildren: ApiPublicVideosRouteChildren = {
+  ApiPublicVideosIdRoute: ApiPublicVideosIdRoute,
+  ApiPublicVideosUploadRoute: ApiPublicVideosUploadRoute,
+}
+
+const ApiPublicVideosRouteWithChildren = ApiPublicVideosRoute._addFileChildren(
+  ApiPublicVideosRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicDestinationsRoute: ApiPublicDestinationsRouteWithChildren,
+  ApiPublicStreamSetupRoute: ApiPublicStreamSetupRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicVideosRoute: ApiPublicVideosRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
